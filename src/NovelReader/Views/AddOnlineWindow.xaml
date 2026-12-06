@@ -1,0 +1,69 @@
+<Window x:Class="NovelReader.Views.AddOnlineWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="添加在线书" Width="560" Height="430" WindowStartupLocation="CenterOwner"
+        Icon="pack://application:,,,/Assets/app-icon.png"
+        WindowStyle="None" ResizeMode="NoResize" Background="{DynamicResource WindowBgBrush}"
+        FontFamily="{StaticResource AppFont}" FontSize="13"
+        Foreground="{DynamicResource TextBrush}">
+    <Border BorderBrush="{DynamicResource BorderBrushStrong}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,0,0,1"
+                    MouseLeftButtonDown="Header_MouseDown">
+                <Grid Margin="20,0,8,0">
+                    <TextBlock Text="添加在线书" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Button Content="&#xE711;" FontFamily="{StaticResource IconFont}" FontSize="12"
+                            Style="{StaticResource IconButton}" Width="34" Height="34"
+                            HorizontalAlignment="Right" Click="Close_Click" ToolTip="关闭" />
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="1" Margin="24,20,24,10">
+                <TextBlock Text="书籍详情页链接" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                <TextBox x:Name="UrlBox" Height="38" Margin="0,7,0,0" VerticalContentAlignment="Center"
+                         TextChanged="UrlBox_TextChanged" />
+
+                <CheckBox x:Name="GenericSwitch" Content="通用网页解析（不依赖书源，推荐）"
+                          Margin="0,14,0,0"
+                          Checked="GenericSwitch_Changed" Unchecked="GenericSwitch_Changed" />
+                <TextBlock FontSize="11" Margin="24,5,0,0" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFaintBrush}"
+                           Text="自动识别书名、作者、目录和正文；不执行 JS，正文由脚本加载的站点会提示无法读取。" />
+
+                <TextBlock Text="用哪个书源解析（取消勾选上一项后可选）" FontSize="12" Margin="0,14,0,0"
+                           Foreground="{DynamicResource TextMutedBrush}" />
+                <ComboBox x:Name="SourceBox" Height="38" Margin="0,7,0,0">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock x:Name="StatusText" FontSize="11.5" Margin="0,14,0,0" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFaintBrush}"
+                           Text="只抓目录和章节正文，不会整本下载；正文按章缓存，下次打开可直接读。" />
+            </StackPanel>
+
+            <Border Grid.Row="2" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0"
+                    Padding="20,12">
+                <Grid>
+                    <TextBlock x:Name="SourceHint" FontSize="11" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFaintBrush}" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="取消" Style="{StaticResource SecondaryButton}" Width="78"
+                                Click="Close_Click" />
+                        <Button x:Name="AddButton" Content="解析并加入书架" Style="{StaticResource PrimaryButton}"
+                                Margin="10,0,0,0" Click="Add_Click" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

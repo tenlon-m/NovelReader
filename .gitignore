@@ -1,0 +1,19 @@
+# 构建产物
+bin/
+obj/
+publish/
+publish-v1/
+publish-v2/
+release/
+*.user
+*.suo
+.vs/
+
+# 书源列表：体积大、随时变动，不入库
+booksources.json
+书源*.json
+sources.json
+sources-last-deleted.json
+
+# 运行时数据
+Data/

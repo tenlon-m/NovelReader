@@ -1,0 +1,324 @@
+<UserControl x:Class="NovelReader.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <UserControl.Resources>
+        <Style x:Key="RowLabel" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+            <Setter Property="FontSize" Value="12.5" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,24,0,10" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="32,26,32,0">
+            <StackPanel>
+                <TextBlock Text="设置" FontSize="25" FontWeight="Bold" />
+                <TextBlock x:Name="SaveHint" FontSize="12" Margin="0,5,0,0"
+                           Foreground="{DynamicResource TextMutedBrush}" Text="调整后点击右侧保存" />
+            </StackPanel>
+            <Button Content="保存设置" Style="{StaticResource PrimaryButton}" MinWidth="104"
+                    HorizontalAlignment="Right" VerticalAlignment="Center" Click="Save_Click" />
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" Margin="32,0,24,0" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel MaxWidth="760" HorizontalAlignment="Left" Margin="0,4,0,40">
+
+                <TextBlock Text="阅读外观" Style="{StaticResource SectionTitle}" />
+                <Border Style="{StaticResource Card}" Padding="20,16">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="界面主题" Style="{StaticResource RowLabel}" />
+                            <ComboBox x:Name="ThemeBox" Grid.Column="1" Width="200" HorizontalAlignment="Left"
+                                      SelectionChanged="ThemeBox_SelectionChanged">
+                                <ComboBoxItem Content="浅色" />
+                                <ComboBoxItem Content="深色" />
+                            </ComboBox>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="阅读纸张" Style="{StaticResource RowLabel}" />
+                            <ComboBox x:Name="PaperBox" Grid.Column="1" Width="200" HorizontalAlignment="Left">
+                                <ComboBoxItem Content="纸白" />
+                                <ComboBoxItem Content="米黄" />
+                                <ComboBoxItem Content="豆沙绿" />
+                                <ComboBoxItem Content="夜间" />
+                            </ComboBox>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="正文字体" Style="{StaticResource RowLabel}" />
+                            <ComboBox x:Name="FontBox" Grid.Column="1" Width="260" HorizontalAlignment="Left"
+                                      IsEditable="True">
+                                <ComboBoxItem Content="Microsoft YaHei UI" />
+                                <ComboBoxItem Content="微软雅黑" />
+                                <ComboBoxItem Content="宋体" />
+                                <ComboBoxItem Content="楷体" />
+                                <ComboBoxItem Content="思源宋体" />
+                            </ComboBox>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="300" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="字号" Style="{StaticResource RowLabel}" />
+                            <Slider x:Name="FontSizeSlider" Grid.Column="1" Minimum="13" Maximum="34"
+                                    VerticalAlignment="Center" IsSnapToTickEnabled="True" TickFrequency="1"
+                                    ValueChanged="FontSizeSlider_ValueChanged" />
+                            <TextBlock x:Name="FontSizeText" Grid.Column="2" Margin="12,0,0,0"
+                                       VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="300" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="行距" Style="{StaticResource RowLabel}" />
+                            <Slider x:Name="LineHeightSlider" Grid.Column="1" Minimum="1.3" Maximum="2.6"
+                                    VerticalAlignment="Center" IsSnapToTickEnabled="True" TickFrequency="0.05"
+                                    ValueChanged="LineHeightSlider_ValueChanged" />
+                            <TextBlock x:Name="LineHeightText" Grid.Column="2" Margin="12,0,0,0"
+                                       VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="300" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="页面宽度" Style="{StaticResource RowLabel}" />
+                            <Slider x:Name="PageWidthSlider" Grid.Column="1" Minimum="560" Maximum="1020"
+                                    VerticalAlignment="Center" IsSnapToTickEnabled="True" TickFrequency="20"
+                                    ValueChanged="PageWidthSlider_ValueChanged" />
+                            <TextBlock x:Name="PageWidthText" Grid.Column="2" Margin="12,0,0,0"
+                                       VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" />
+                        </Grid>
+
+                        <CheckBox x:Name="IndentBox" Content="段首缩进两个字符" Margin="140,0,0,8" />
+                        <CheckBox x:Name="AutoNextBox" Content="滚动到章节末尾自动进入下一章" Margin="140,0,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="AI 模型" Style="{StaticResource SectionTitle}" />
+                <Border Style="{StaticResource Card}" Padding="20,16">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="260" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="当前配置" Style="{StaticResource RowLabel}" />
+                            <ComboBox x:Name="ProfileBox" Grid.Column="1" HorizontalAlignment="Stretch"
+                                      SelectionChanged="ProfileBox_SelectionChanged">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Display}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+                                <Button Content="新增" Style="{StaticResource GhostButton}" Padding="10,4"
+                                        Click="NewProfile_Click" />
+                                <Button Content="删除" Style="{StaticResource DangerGhostButton}" Padding="10,4"
+                                        Margin="4,0,0,0" Click="DeleteProfile_Click" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="名称" Style="{StaticResource RowLabel}" />
+                            <TextBox x:Name="AiNameBox" Grid.Column="1" Width="260" HorizontalAlignment="Left" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="服务类型" Style="{StaticResource RowLabel}" />
+                            <ComboBox x:Name="ProviderBox" Grid.Column="1" Width="200" HorizontalAlignment="Left">
+                                <ComboBoxItem Content="本地 Ollama" />
+                                <ComboBoxItem Content="OpenAI 兼容接口" />
+                            </ComboBox>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="360" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="服务地址" Style="{StaticResource RowLabel}" />
+                            <TextBox x:Name="BaseUrlBox" Grid.Column="1" HorizontalAlignment="Stretch" />
+                            <TextBlock Grid.Column="2" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="10.5"
+                                       TextWrapping="Wrap" Foreground="{DynamicResource TextFaintBrush}"
+                                       Text="Ollama 默认 http://127.0.0.1:11434" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="API Key" Style="{StaticResource RowLabel}" />
+                            <PasswordBox x:Name="ApiKeyBox" Grid.Column="1" Width="360" HorizontalAlignment="Left" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="300" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="模型" Style="{StaticResource RowLabel}" />
+                            <ComboBox x:Name="ModelBox" Grid.Column="1" HorizontalAlignment="Stretch" IsEditable="True" />
+                            <Button Grid.Column="2" Content="获取模型" Style="{StaticResource SecondaryButton}"
+                                    Padding="10,4" Margin="10,0,0,0" HorizontalAlignment="Left"
+                                    Click="FetchModels_Click" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="300" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="温度" Style="{StaticResource RowLabel}" />
+                            <Slider x:Name="TemperatureSlider" Grid.Column="1" Minimum="0" Maximum="1.5"
+                                    VerticalAlignment="Center" IsSnapToTickEnabled="True" TickFrequency="0.1"
+                                    ValueChanged="TemperatureSlider_ValueChanged" />
+                            <TextBlock x:Name="TemperatureText" Grid.Column="2" Margin="12,0,0,0"
+                                       VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" />
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="最大输出 tokens" Style="{StaticResource RowLabel}" />
+                            <TextBox x:Name="MaxTokensBox" Grid.Column="1" />
+                            <TextBlock Grid.Column="2" Text="原文长度上限" Margin="14,0,10,0"
+                                       VerticalAlignment="Center" Style="{StaticResource RowLabel}" />
+                            <TextBox x:Name="ContextCharsBox" Grid.Column="3" />
+                            <TextBlock Grid.Column="4" Text="字符" Margin="8,0,0,0" VerticalAlignment="Center"
+                                       FontSize="11" Foreground="{DynamicResource TextFaintBrush}" />
+                        </Grid>
+
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="测试连接" Style="{StaticResource SecondaryButton}" Click="TestAi_Click" />
+                                <Button Content="应用此配置" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0"
+                                        Click="ApplyProfile_Click" />
+                                <Button Content="恢复默认" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                        Click="ResetProfiles_Click" />
+                            </StackPanel>
+                            <TextBlock x:Name="AiStatusText" Grid.Column="1" HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" FontSize="11.5"
+                                       Foreground="{DynamicResource TextFaintBrush}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="网络下载" Style="{StaticResource SectionTitle}" />
+                <Border Style="{StaticResource Card}" Padding="20,16">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="超时（秒）" Style="{StaticResource RowLabel}" />
+                            <TextBox x:Name="TimeoutBox" Grid.Column="1" />
+                            <TextBlock Grid.Column="2" Text="重试次数" Margin="14,0,10,0"
+                                       Style="{StaticResource RowLabel}" />
+                            <TextBox x:Name="RetriesBox" Grid.Column="3" />
+                            <TextBlock Grid.Column="4" Text="并发线程" Margin="14,0,10,0"
+                                       Style="{StaticResource RowLabel}" />
+                            <TextBox x:Name="ConcurrencyBox" Grid.Column="5" />
+                        </Grid>
+                        <TextBlock Text="并发过高容易被站点限流，建议 3-6。下载失败会自动重试，中断后可继续。"
+                                   FontSize="11" Margin="140,0,0,0" Foreground="{DynamicResource TextFaintBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="数据与存储" Style="{StaticResource SectionTitle}" />
+                <Border Style="{StaticResource Card}" Padding="20,16">
+                    <StackPanel>
+                        <TextBlock Text="小说正文按章节保存为纯文本文件，程序只记录书目与阅读进度。"
+                                   FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button Content="打开数据目录" Style="{StaticResource SecondaryButton}" Click="OpenData_Click" />
+                            <Button Content="打开日志" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                    Click="OpenLog_Click" />
+                            <Button Content="清空搜索历史" Style="{StaticResource GhostButton}" Margin="8,0,0,0"
+                                    Click="ClearHistory_Click" />
+                        </StackPanel>
+                        <TextBlock x:Name="DataPathText" FontSize="11" Margin="0,10,0,0" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextFaintBrush}" />
+                        <TextBlock x:Name="DataStatsText" FontSize="11" Margin="0,4,0,0"
+                                   Foreground="{DynamicResource TextFaintBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="关于" Style="{StaticResource SectionTitle}" />
+                <Border Style="{StaticResource Card}" Padding="20,16" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="墨阅 · 本地小说阅读与 AI 解读" FontSize="14" FontWeight="SemiBold" />
+                        <TextBlock FontSize="11.5" Margin="0,6,0,0" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   Text="支持 TXT / EPUB / HTML / Markdown，自动识别 GBK、GB18030、UTF-8 等编码；支持 Legado 书源搜索下载；内置本地 Ollama / llama.cpp 与任意 OpenAI 兼容接口的 AI 阅读助手。" />
+                        <TextBlock Text="版本 1.0 · .NET 8 / WPF · 零第三方依赖" FontSize="11" Margin="0,8,0,0"
+                                   Foreground="{DynamicResource TextFaintBrush}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

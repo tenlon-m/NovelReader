@@ -1,0 +1,40 @@
+<Window x:Class="NovelReader.Views.SourceCleanupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="清理书源" Width="470" MaxHeight="640" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="#FFFBF8F3" Foreground="#FF2B2724">
+    <Grid Margin="22,20,22,18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="清理书源" FontSize="19" FontWeight="SemiBold"/>
+            <TextBlock Margin="0,6,0,0" FontSize="12.5" Foreground="#FF6F655C" TextWrapping="Wrap"
+                       Text="勾选要删除的书源类别。默认只勾选搜索未通过和检测异常；需要删除“需人工”的源可手动勾选或全选。"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Margin="0,14,0,10" Padding="12,10" Background="#FFFFFFFF"
+                BorderBrush="#FFE4DCD2" BorderThickness="1" CornerRadius="8" MaxHeight="360">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="CategoryPanel"/>
+            </ScrollViewer>
+        </Border>
+
+        <CheckBox Grid.Row="2" x:Name="SelectAllBox" Content="全选（包含未检测/旧检测，谨慎）"
+                  FontSize="12.5" IsThreeState="True" Checked="SelectAll_Changed" Unchecked="SelectAll_Changed"/>
+
+        <TextBlock Grid.Row="3" Margin="0,10,0,0" FontSize="11.5" Foreground="#FF8B7C6E" TextWrapping="Wrap"
+                   Text="删除前会自动备份到 Data\sources-last-deleted.json，可通过“恢复上次清理”撤回。"/>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="取消" Padding="16,7" Margin="0,0,8,0" IsCancel="True"/>
+            <Button x:Name="OkButton" Content="确定清理" Padding="16,7" Click="Ok_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

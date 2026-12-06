@@ -1,0 +1,111 @@
+<UserControl x:Class="NovelReader.Views.SearchView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="32,26,32,0">
+            <StackPanel>
+                <TextBlock Text="在线书城" FontSize="25" FontWeight="Bold" Foreground="{DynamicResource TextBrush}" />
+                <TextBlock x:Name="SourceSummary" FontSize="12.5" Margin="0,5,0,0"
+                           Foreground="{DynamicResource TextMutedBrush}" Text="正在加载书源…" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <TextBox x:Name="KeywordBox" Width="340" Tag="输入书名或作者，回车搜索"
+                         KeyDown="Keyword_KeyDown" />
+                <Button x:Name="SearchButton" Content="搜索" Style="{StaticResource PrimaryButton}"
+                        Margin="10,0,0,0" MinWidth="84" Click="Search_Click" />
+                <Button Content="书源管理" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0"
+                        Click="ManageSources_Click" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="32,20,26,0">
+            <ListBox x:Name="ResultsList" Background="Transparent" BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     VirtualizingPanel.IsVirtualizing="True"
+                     VirtualizingPanel.VirtualizationMode="Recycling"
+                     MouseDoubleClick="Results_DoubleClick">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0,0,0,8" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSoft}"
+                                BorderThickness="1" CornerRadius="12" Padding="14,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="48" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Width="48" Height="64" CornerRadius="8" Background="{Binding CoverBrush}"
+                                        VerticalAlignment="Top">
+                                    <TextBlock Text="{Binding Initial}" FontSize="20" FontWeight="Bold"
+                                               Foreground="#40FFFFFF" HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" Margin="12,0,12,0">
+                                    <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding SubText}" FontSize="11.5" Margin="0,3,0,0"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Intro}" FontSize="11.5" Margin="0,5,0,0"
+                                               Foreground="{DynamicResource TextFaintBrush}"
+                                               TextWrapping="Wrap" MaxHeight="32" TextTrimming="CharacterEllipsis" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                        <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="5"
+                                                Padding="6,2" Margin="0,0,6,0">
+                                            <TextBlock Text="{Binding SourceName}" FontSize="10"
+                                                       Foreground="{DynamicResource AccentBrush}" />
+                                        </Border>
+                                        <TextBlock Text="{Binding LastChapter}" FontSize="10.5"
+                                                   Foreground="{DynamicResource TextFaintBrush}"
+                                                   TextTrimming="CharacterEllipsis" MaxWidth="380" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Button Grid.Column="2" Content="下载" Style="{StaticResource PrimaryButton}"
+                                        Padding="16,7" FontSize="12" VerticalAlignment="Center"
+                                        Click="Download_Click" Tag="{Binding}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <StackPanel x:Name="EmptyPanel" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="&#xE721;" FontFamily="{StaticResource IconFont}" FontSize="34"
+                           HorizontalAlignment="Center" Foreground="{DynamicResource TextFaintBrush}" />
+                <TextBlock x:Name="EmptyTitle" Text="输入书名，搜索全网书源" FontSize="15" FontWeight="SemiBold"
+                           Margin="0,14,0,0" HorizontalAlignment="Center" />
+                <TextBlock x:Name="EmptyHint" Text="搜索结果来自你导入的书源，双击可直接下载"
+                           FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center"
+                           Foreground="{DynamicResource TextMutedBrush}" />
+                <Button x:Name="ImportSourceButton" Content="导入书源" Style="{StaticResource PrimaryButton}"
+                        Margin="0,18,0,0" Click="ManageSources_Click" Visibility="Collapsed" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="2" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0"
+                Margin="0,10,0,0" Padding="32,0">
+            <Grid Height="44">
+                <TextBlock x:Name="StatusText" FontSize="11.5" VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextFaintBrush}" Text="就绪" />
+                <ProgressBar x:Name="SearchProgress" Width="180" HorizontalAlignment="Right"
+                             VerticalAlignment="Center" Visibility="Collapsed" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
